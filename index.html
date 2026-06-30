@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlimentaFácil | Dashboard</title>
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+
+        <div class="logo">
+            <h1>🥗 AlimentaFácil</h1>
+            <p>Transformando dados em escolhas saudáveis.</p>
+        </div>
+
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="index.html" class="ativo">Dashboard</a></li>
+                <li><a href="pages/refeicao.html">Registrar Refeição</a></li>
+                <li><a href="pages/historico.html">Histórico</a></li>
+                <li><a href="pages/dicas.html">Análise</a></li>
+                <li><a href="pages/perfil.html">Perfil</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Saudação -->
+        <section class="boas-vindas">
+
+            <div>
+                <h2>Olá 👋</h2>
+
+                <p>
+                    Acompanhe seu consumo diário de calorias
+                    e veja rapidamente como está sua alimentação.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Cards principais -->
+        <section class="cards">
+
+            <article class="card">
+                <h3>🔥 Meta diária</h3>
+                <span id="metaCalorias">2200 kcal</span>
+            </article>
+
+            <article class="card">
+                <h3>🍽 Consumidas</h3>
+                <span id="caloriasConsumidas">0 kcal</span>
+            </article>
+
+            <article class="card">
+                <h3>🥗 Restantes</h3>
+                <span id="caloriasRestantes">2200 kcal</span>
+            </article>
+
+            <article class="card">
+                <h3>⭐ Qualidade</h3>
+                <span id="qualidade">Excelente</span>
+            </article>
+
+        </section>
+
+        <!-- Barra de progresso -->
+        <section class="progresso">
+
+            <div class="titulo">
+                <h2>Consumo diário</h2>
+                <span id="textoProgresso">0 / 2200 kcal</span>
+            </div>
+
+            <div class="barra">
+
+                <div class="barra-preenchida" id="barraCalorias" style="width:0%;"
+                    aria-label="Barra de progresso do consumo diário">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Perfil rápido -->
+        <section class="perfil">
+
+            <h2>Calcular Meta Calórica</h2>
+
+            <form id="formPerfil">
+
+                <div class="grupo">
+
+                    <div class="campo">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade" placeholder="Ex.: 22" min="10" max="100" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="sexo">Sexo</label>
+
+                        <select id="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="grupo">
+
+                    <div class="campo">
+                        <label for="peso">Peso (kg)</label>
+                        <input type="number" id="peso" placeholder="70" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="altura">Altura (cm)</label>
+                        <input type="number" id="altura" placeholder="175" required>
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="objetivo">Objetivo</label>
+
+                    <select id="objetivo">
+
+                        <option value="emagrecer">Emagrecer</option>
+                        <option value="manter" selected>Manter peso</option>
+                        <option value="ganhar">Ganhar massa</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">
+                    Calcular Meta
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Resumo -->
+        <section class="resumo">
+
+            <h2>Resumo de Hoje</h2>
+
+            <article class="card-resumo">
+
+                <p>
+                    Você ainda não registrou nenhuma refeição hoje.
+                </p>
+
+                <a href="pages/refeicao.html" class="botao">
+                    Registrar primeira refeição
+                </a>
+
+            </article>
+
+        </section>
+
+        <!-- Recomendações -->
+        <section class="recomendacoes">
+
+            <h2>Recomendação do Dia</h2>
+
+            <article>
+
+                <h3>🥦 Inclua mais vegetais</h3>
+
+                <p>
+                    Alimentos ricos em fibras ajudam na saciedade,
+                    melhoram a digestão e contribuem para uma alimentação
+                    mais equilibrada.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Gráfico -->
+        <section class="grafico">
+
+            <h2>Distribuição de Nutrientes</h2>
+
+            <canvas id="graficoCalorias"></canvas>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            AlimentaFácil © 2026
+        </p>
+
+        <p>
+            Projeto acadêmico de Interação Humano-Computador (IHC)
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

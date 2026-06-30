@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlimentaFácil | Perfil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <h1>🥗 AlimentaFácil</h1>
+            <p>Seu perfil de saúde</p>
+        </div>
+
+        <nav aria-label="Menu principal">
+            <ul>
+                <li><a href="../index.html">Dashboard</a></li>
+                <li><a href="refeicao.html">Registrar Refeição</a></li>
+                <li><a href="historico.html">Histórico</a></li>
+                <li><a href="dicas.html">Análise</a></li>
+                <li><a href="perfil.html" class="ativo">Perfil</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="titulo-pagina">
+
+            <h2>Meu Perfil</h2>
+
+            <p>
+                Essas informações são utilizadas para calcular sua necessidade
+                calórica diária e personalizar suas recomendações.
+            </p>
+
+        </section>
+
+        <section class="perfil-completo">
+
+            <form id="perfilUsuario">
+
+                <div class="grupo">
+
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="idade">Idade</label>
+                        <input type="number" id="idade" min="10" max="100" placeholder="22" required>
+                    </div>
+
+                </div>
+
+                <div class="grupo">
+
+                    <div class="campo">
+
+                        <label for="sexo">Sexo</label>
+
+                        <select id="sexo" required>
+
+                            <option value="">Selecione</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="feminino">Feminino</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="objetivo">Objetivo</label>
+
+                        <select id="objetivo">
+
+                            <option value="emagrecer">Emagrecer</option>
+                            <option value="manter">Manter peso</option>
+                            <option value="ganhar">Ganhar massa muscular</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="grupo">
+
+                    <div class="campo">
+                        <label for="peso">Peso (kg)</label>
+
+                        <input type="number" id="peso" placeholder="70" step="0.1" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="altura">Altura (cm)</label>
+
+                        <input type="number" id="altura" placeholder="175" required>
+                    </div>
+
+                </div>
+
+                <div class="grupo">
+
+                    <div class="campo">
+
+                        <label for="atividade">
+                            Nível de atividade física
+                        </label>
+
+                        <select id="atividade">
+
+                            <option value="1.2">
+                                Sedentário
+                            </option>
+
+                            <option value="1.375">
+                                Levemente ativo
+                            </option>
+
+                            <option value="1.55">
+                                Moderadamente ativo
+                            </option>
+
+                            <option value="1.725">
+                                Muito ativo
+                            </option>
+
+                            <option value="1.9">
+                                Extremamente ativo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <section class="informacoes">
+
+                    <h3>Resumo</h3>
+
+                    <div class="cards">
+
+                        <article class="card">
+
+                            <h4>🔥 Meta diária</h4>
+
+                            <span id="metaPerfil">
+                                --
+                            </span>
+
+                        </article>
+
+                        <article class="card">
+
+                            <h4>⚖ IMC</h4>
+
+                            <span id="imcPerfil">
+                                --
+                            </span>
+
+                        </article>
+
+                        <article class="card">
+
+                            <h4>💚 Situação</h4>
+
+                            <span id="situacaoPerfil">
+                                Aguardando cálculo
+                            </span>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <div class="acoes">
+
+                    <button type="submit">
+                        Salvar Perfil
+                    </button>
+
+                    <button type="button" id="calcularPerfil">
+
+                        Calcular Necessidade Calórica
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="observacoes">
+
+            <h3>Como utilizamos seus dados?</h3>
+
+            <ul>
+
+                <li>✔ Calcular sua necessidade energética diária.</li>
+
+                <li>✔ Personalizar recomendações alimentares.</li>
+
+                <li>✔ Comparar seu consumo diário com sua meta.</li>
+
+                <li>✔ Acompanhar sua evolução ao longo do tempo.</li>
+
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            AlimentaFácil © 2026
+        </p>
+
+        <p>
+            Projeto acadêmico de Interação Humano-Computador
+        </p>
+
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

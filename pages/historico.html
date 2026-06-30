@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlimentaFácil | Histórico</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <h1>🥗 AlimentaFácil</h1>
+            <p>Histórico Alimentar</p>
+        </div>
+
+        <nav aria-label="Menu Principal">
+
+            <ul>
+
+                <li><a href="../index.html">Dashboard</a></li>
+
+                <li><a href="refeicao.html">Registrar Refeição</a></li>
+
+                <li><a href="historico.html" class="ativo">Histórico</a></li>
+
+                <li><a href="dicas.html">Análise</a></li>
+
+                <li><a href="perfil.html">Perfil</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="titulo-pagina">
+
+            <h2>Histórico Alimentar</h2>
+
+            <p>
+                Acompanhe sua evolução ao longo dos dias e identifique padrões
+                em sua alimentação.
+            </p>
+
+        </section>
+
+        <section class="filtros">
+
+            <h3>Filtrar período</h3>
+
+            <form id="formFiltro">
+
+                <div class="grupo">
+
+                    <div class="campo">
+
+                        <label for="inicio">
+                            Data inicial
+                        </label>
+
+                        <input type="date" id="inicio">
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="fim">
+                            Data final
+                        </label>
+
+                        <input type="date" id="fim">
+
+                    </div>
+
+                </div>
+
+                <button type="submit">
+
+                    Aplicar Filtro
+
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="cards">
+
+            <article class="card">
+
+                <h3>📅 Dias registrados</h3>
+
+                <span id="diasRegistrados">
+
+                    7
+
+                </span>
+
+            </article>
+
+            <article class="card">
+
+                <h3>🔥 Média diária</h3>
+
+                <span id="mediaCalorias">
+
+                    1980 kcal
+
+                </span>
+
+            </article>
+
+            <article class="card">
+
+                <h3>🥗 Melhor dia</h3>
+
+                <span id="melhorDia">
+
+                    Segunda-feira
+
+                </span>
+
+            </article>
+
+            <article class="card">
+
+                <h3>⚠ Dia crítico</h3>
+
+                <span id="piorDia">
+
+                    Sábado
+
+                </span>
+
+            </article>
+
+        </section>
+
+        <section class="graficos">
+
+            <h2>Consumo Diário</h2>
+
+            <canvas id="graficoHistorico"></canvas>
+
+        </section>
+
+        <section class="graficos">
+
+            <h2>Distribuição das Refeições</h2>
+
+            <canvas id="graficoCategorias"></canvas>
+
+        </section>
+
+        <section class="historico">
+
+            <h2>Registros</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Data</th>
+
+                        <th>Refeições</th>
+
+                        <th>Calorias</th>
+
+                        <th>Meta</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="historicoTabela">
+
+                    <tr>
+
+                        <td>24/06/2026</td>
+
+                        <td>5</td>
+
+                        <td>2050 kcal</td>
+
+                        <td>2200 kcal</td>
+
+                        <td>✅ Dentro da meta</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>25/06/2026</td>
+
+                        <td>4</td>
+
+                        <td>1840 kcal</td>
+
+                        <td>2200 kcal</td>
+
+                        <td>✅ Dentro da meta</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>26/06/2026</td>
+
+                        <td>6</td>
+
+                        <td>2570 kcal</td>
+
+                        <td>2200 kcal</td>
+
+                        <td>⚠ Acima da meta</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>27/06/2026</td>
+
+                        <td>5</td>
+
+                        <td>2140 kcal</td>
+
+                        <td>2200 kcal</td>
+
+                        <td>✅ Dentro da meta</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>28/06/2026</td>
+
+                        <td>3</td>
+
+                        <td>1630 kcal</td>
+
+                        <td>2200 kcal</td>
+
+                        <td>⬇ Abaixo da meta</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="feedback">
+
+            <div class="card-dica">
+
+                <h3>📈 Análise da Semana</h3>
+
+                <p>
+
+                    Durante esta semana você permaneceu dentro da meta calórica
+                    na maior parte dos dias. Houve apenas um dia acima do recomendado
+                    e outro abaixo da meta. Manter uma rotina equilibrada contribui
+                    para melhores resultados a longo prazo.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            AlimentaFácil © 2026
+
+        </p>
+
+        <p>
+
+            Projeto desenvolvido para a disciplina de Interação Humano-Computador.
+
+        </p>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>

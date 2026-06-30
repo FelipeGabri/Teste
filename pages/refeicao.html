@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AlimentaFácil | Registrar Refeição</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <h1>🥗 AlimentaFácil</h1>
+            <p>Registrar Refeição</p>
+        </div>
+
+        <nav aria-label="Menu Principal">
+
+            <ul>
+
+                <li><a href="../index.html">Dashboard</a></li>
+
+                <li><a href="refeicao.html" class="ativo">Registrar Refeição</a></li>
+
+                <li><a href="historico.html">Histórico</a></li>
+
+                <li><a href="dicas.html">Análise</a></li>
+
+                <li><a href="perfil.html">Perfil</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="titulo-pagina">
+
+            <h2>Registrar Refeição</h2>
+
+            <p>
+                Informe os alimentos consumidos para acompanhar sua alimentação
+                durante o dia.
+            </p>
+
+        </section>
+
+        <section class="cadastro-refeicao">
+
+            <form id="formRefeicao">
+
+                <div class="campo">
+
+                    <label for="tipoRefeicao">
+                        Tipo da refeição
+                    </label>
+
+                    <select id="tipoRefeicao" required>
+
+                        <option value="">Selecione</option>
+
+                        <option>Café da manhã</option>
+
+                        <option>Lanche da manhã</option>
+
+                        <option>Almoço</option>
+
+                        <option>Café da tarde</option>
+
+                        <option>Jantar</option>
+
+                        <option>Ceia</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="alimento">
+                        Alimento
+                    </label>
+
+                    <select id="alimento" required>
+
+                        <option value="">Selecione um alimento</option>
+
+                        <option value="89">Banana (89 kcal)</option>
+
+                        <option value="52">Maçã (52 kcal)</option>
+
+                        <option value="130">Arroz (130 kcal)</option>
+
+                        <option value="165">Frango grelhado (165 kcal)</option>
+
+                        <option value="76">Feijão (76 kcal)</option>
+
+                        <option value="250">Hambúrguer (250 kcal)</option>
+
+                        <option value="280">Pizza (280 kcal)</option>
+
+                        <option value="45">Alface (15 kcal)</option>
+
+                        <option value="40">Tomate (20 kcal)</option>
+
+                        <option value="155">Ovo cozido (155 kcal)</option>
+
+                    </select>
+
+                </div>
+
+                <div class="grupo">
+
+                    <div class="campo">
+
+                        <label for="quantidade">
+                            Quantidade
+                        </label>
+
+                        <input type="number" id="quantidade" value="1" min="1" required>
+
+                    </div>
+
+                    <div class="campo">
+
+                        <label for="horario">
+                            Horário
+                        </label>
+
+                        <input type="time" id="horario" required>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="observacao">
+                        Observações (opcional)
+                    </label>
+
+                    <textarea id="observacao" rows="4"
+                        placeholder="Ex.: sem açúcar, grelhado, pouca gordura..."></textarea>
+
+                </div>
+
+                <div class="acoes">
+
+                    <button type="submit">
+
+                        Adicionar Refeição
+
+                    </button>
+
+                    <button type="reset">
+
+                        Limpar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="resumo-refeicao">
+
+            <h2>Resumo da Refeição</h2>
+
+            <div class="cards">
+
+                <article class="card">
+
+                    <h3>🍽 Alimentos</h3>
+
+                    <span id="totalAlimentos">
+                        0
+                    </span>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>🔥 Calorias</h3>
+
+                    <span id="caloriasRefeicao">
+                        0 kcal
+                    </span>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>⭐ Avaliação</h3>
+
+                    <span id="avaliacao">
+                        Aguardando registro
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="lista-refeicoes">
+
+            <h2>Alimentos Registrados</h2>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Horário</th>
+
+                        <th>Refeição</th>
+
+                        <th>Alimento</th>
+
+                        <th>Qtd.</th>
+
+                        <th>Calorias</th>
+
+                        <th>Ação</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="tabelaRefeicoes">
+
+                    <tr>
+
+                        <td colspan="6">
+
+                            Nenhum alimento registrado.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <section class="feedback">
+
+            <h2>Dica Nutricional</h2>
+
+            <div class="card-dica">
+
+                <h3>🥦 Equilíbrio é o segredo</h3>
+
+                <p>
+
+                    Procure incluir alimentos naturais como frutas,
+                    verduras, legumes e proteínas magras na maioria
+                    das refeições. Pequenas mudanças diárias fazem
+                    grande diferença na saúde.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+
+            AlimentaFácil © 2026
+
+        </p>
+
+        <p>
+
+            Projeto desenvolvido para a disciplina de
+            Interação Humano-Computador.
+
+        </p>
+
+    </footer>
+
+    <script src="../js/script.js"></script>
+
+</body>
+
+</html>
